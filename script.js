@@ -6,6 +6,7 @@ let waktu = 1200;
 let halaman = 0;
 let timer;
 let waktuHabis = false;
+let sudahSubmit = false;
 let jawaban = {};
 
 const soal = [
@@ -212,14 +213,12 @@ const soal = [
 ];
 
 function mulaiUjian() {
-  const nama = namaInput();
-  const sekolah = sekolahInput();
-  const daerah = daerahInput();
-  if (!nama || !sekolah || !daerah) return alert("Lengkapi data!");
+  if (!nama.value || !sekolah.value || !daerah.value)
+    return alert("Lengkapi data!");
 
-  localStorage.setItem("nama", nama);
-  localStorage.setItem("sekolah", sekolah);
-  localStorage.setItem("daerah", daerah);
+  localStorage.setItem("nama", nama.value);
+  localStorage.setItem("sekolah", sekolah.value);
+  localStorage.setItem("daerah", daerah.value);
 
   document.querySelector(".info").classList.add("hidden");
   document.querySelector(".timer").classList.remove("hidden");
@@ -234,14 +233,11 @@ function mulaiUjian() {
 function mulaiTimer() {
   timer = setInterval(() => {
     waktu--;
-    time.textContent = `${Math.floor(waktu / 60)}:${String(waktu % 60).padStart(
-      2,
-      "0"
-    )}`;
+    time.textContent = `${Math.floor(waktu / 60)}:${String(waktu % 60).padStart(2, "0")}`;
     if (waktu <= 0) {
       waktuHabis = true;
       clearInterval(timer);
-      alert("Waktu habis, jawaban dikirim.");
+      alert("Waktu habis, jawaban dikirim otomatis.");
       kirim();
     }
   }, 1000);
@@ -264,7 +260,7 @@ function tampilkan() {
           <input type="radio" name="q${idx}" value="${j}"
             ${jawaban[idx] === j ? "checked" : ""}>
           ${a}
-        </label>`
+        </label>`,
         )
         .join("")}
     </div>`;
@@ -273,39 +269,26 @@ function tampilkan() {
   nextBtn.textContent =
     start + perHalaman >= soal.length ? "Selesai" : "Berikutnya ➡";
 
-  pasangAutoSave();
+  autoSave();
   updateProgress();
   buatNavigasi();
 }
 
-function pasangAutoSave() {
+function autoSave() {
   document.querySelectorAll("input[type=radio]").forEach((r) => {
-    r.onchange = () => {
-      jawaban[Number(r.name.replace("q", ""))] = Number(r.value);
-      updateProgress();
-      buatNavigasi();
-    };
-  });
-}
-
-function simpan() {
-  document.querySelectorAll("input[type=radio]:checked").forEach((r) => {
-    jawaban[Number(r.name.replace("q", ""))] = Number(r.value);
+    r.onchange = () => (jawaban[+r.name.replace("q", "")] = +r.value);
   });
 }
 
 function berikutnya() {
-  simpan();
-  if ((halaman + 1) * perHalaman >= soal.length) {
-    kirim(); // ← INI KUNCI
-  } else {
+  if ((halaman + 1) * perHalaman >= soal.length) kirim();
+  else {
     halaman++;
     tampilkan();
   }
 }
 
 function sebelumnya() {
-  simpan();
   if (halaman > 0) {
     halaman--;
     tampilkan();
@@ -318,24 +301,29 @@ function semuaTerjawab() {
 }
 
 function kirim() {
-  simpan();
+  if (sudahSubmit) return;
+
   if (!waktuHabis) {
-    const k = semuaTerjawab();
-    if (k !== -1) {
-      alert(`Soal ${k + 1} belum dijawab`);
-      halaman = Math.floor(k / perHalaman);
+    const kosong = semuaTerjawab();
+    if (kosong !== -1) {
+      alert(`Soal ${kosong + 1} belum dijawab`);
+      halaman = Math.floor(kosong / perHalaman);
       tampilkan();
       return;
     }
+
+    if (!confirm("Yakin ingin mengakhiri ujian dan mengirim jawaban?")) return;
   }
 
+  sudahSubmit = true;
   clearInterval(timer);
+  nextBtn.disabled = true;
+  nextBtn.textContent = "Mengirim...";
 
   let benar = 0;
-  soal.forEach((s, i) => {
-    if (jawaban[i] === s.j) benar++;
-  });
+  soal.forEach((s, i) => jawaban[i] === s.j && benar++);
   const nilai = Math.round((benar / soal.length) * 100);
+
   localStorage.setItem("nilai", nilai);
 
   const fd = new FormData();
@@ -345,7 +333,7 @@ function kirim() {
   fd.append("nilai", nilai);
 
   fetch(API_URL, { method: "POST", body: fd }).finally(
-    () => (location.href = "hasil.html")
+    () => (location.href = "hasil.html"),
   );
 }
 
@@ -363,14 +351,9 @@ function buatNavigasi() {
     if (jawaban[i] !== undefined) b.classList.add("answered");
     if (Math.floor(i / perHalaman) === halaman) b.classList.add("active");
     b.onclick = () => {
-      simpan();
       halaman = Math.floor(i / perHalaman);
       tampilkan();
     };
     navSoal.appendChild(b);
   });
 }
-
-const namaInput = () => nama.value.trim();
-const sekolahInput = () => sekolah.value.trim();
-const daerahInput = () => daerah.value.trim();
