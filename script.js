@@ -1,7 +1,7 @@
 const API_URL =
   "https://script.google.com/macros/s/AKfycbxwZ4r_FesfPRePX2FkhrayCQk4zhEckxTvpuMuQxIztfIEQpXtHGNiBlbOYyqRP8c/exec";
 const perHalaman = 1;
-let waktu = 1800;
+let waktu = 3600;
 
 let halaman = 0;
 let timer;
