@@ -1,7 +1,7 @@
 const API_URL =
-  "https://script.google.com/macros/s/AKfycbwuvrXFMQgGrjhGQ-dD_vo0v2W_P5lCUd7SaY_x82JNCl5wxC2985_bsAo1o5wrTJM/exec";
-const perHalaman = 3;
-let waktu = 1200;
+  "https://script.google.com/macros/s/AKfycbxwZ4r_FesfPRePX2FkhrayCQk4zhEckxTvpuMuQxIztfIEQpXtHGNiBlbOYyqRP8c/exec";
+const perHalaman = 1;
+let waktu = 1800;
 
 let halaman = 0;
 let timer;
@@ -10,215 +10,463 @@ let sudahSubmit = false;
 let jawaban = {};
 
 const soal = [
+  // ===== TWK =====
   {
-    t: "Makna cinta tanah air menurut nilai Pancasila adalah?",
+    t: "Pancasila sebagai dasar negara berarti Pancasila berfungsi sebagai …",
     p: [
-      "Menempatkan kepentingan nasional di atas kepentingan pribadi dan golongan",
-      "Menunjukkan kebanggaan simbolik tanpa tindakan nyata",
-      "Mengutamakan budaya nasional dengan menolak budaya lain",
-      "Mendukung kebijakan negara tanpa sikap kritis",
+      "Pandangan hidup masyarakat",
+      "Ideologi tertutup",
+      "Sumber dari segala sumber hukum",
+      "Pedoman moral individu",
     ],
-    j: 0,
+    j: 2,
   },
   {
-    t: "Pancasila sebagai dasar negara memiliki konsekuensi bahwa seluruh peraturan harus?",
+    t: "Rumusan Pancasila yang sah dan berlaku hingga kini tercantum dalam …",
     p: [
-      "Disesuaikan dengan kepentingan pemerintah",
-      "Bersumber dan tidak bertentangan dengan nilai Pancasila",
-      "Mengikuti perkembangan global tanpa batas",
-      "Menyesuaikan kehendak mayoritas masyarakat",
-    ],
-    j: 1,
-  },
-  {
-    t: "Sikap toleransi beragama yang paling tepat sesuai sila pertama adalah?",
-    p: [
-      "Menghormati pelaksanaan ibadah agama lain tanpa mencampuri keyakinannya",
-      "Mengikuti kegiatan keagamaan lain sebagai bentuk toleransi",
-      "Menyamakan seluruh ajaran agama agar tidak terjadi konflik",
-      "Menghindari pembicaraan agama di ruang publik",
-    ],
-    j: 0,
-  },
-  {
-    t: "Perwujudan sila kemanusiaan yang adil dan beradab tercermin dalam sikap?",
-    p: [
-      "Memperlakukan semua orang sama tanpa mempertimbangkan kondisi",
-      "Mengakui hak dan kewajiban setiap manusia secara proporsional",
-      "Mendahulukan kepentingan kelompok mayoritas",
-      "Memberi bantuan hanya kepada pihak yang menguntungkan",
+      "Piagam Jakarta",
+      "Pembukaan UUD 1945",
+      "Batang Tubuh UUD 1945",
+      "Ketetapan MPR",
     ],
     j: 1,
   },
   {
-    t: "Musyawarah mufakat dalam sila keempat bertujuan untuk?",
+    t: "Nilai kemanusiaan dalam Pancasila tercermin dalam sikap …",
     p: [
+      "Mengutamakan kepentingan golongan",
+      "Menghargai martabat manusia",
+      "Mementingkan kekuasaan",
+      "Menghindari tanggung jawab",
+    ],
+    j: 1,
+  },
+  {
+    t: "Hubungan antar sila Pancasila bersifat …",
+    p: [
+      "Saling berkaitan dan tidak terpisahkan",
+      "Bertentangan",
+      "Berdiri sendiri",
+      "Fleksibel tanpa keterikatan",
+    ],
+    j: 0,
+  },
+  {
+    t: "Contoh pengamalan sila ke-3 Pancasila adalah …",
+    p: [
+      "Cinta tanah air dan menjaga persatuan",
+      "Mengutamakan musyawarah",
+      "Menghormati perbedaan agama",
+      "Berlaku adil kepada sesama",
+    ],
+    j: 0,
+  },
+  {
+    t: "UUD 1945 disahkan oleh PPKI pada tanggal …",
+    p: [
+      "17 Agustus 1945",
+      "18 Agustus 1945",
+      "19 Agustus 1945",
+      "20 Agustus 1945",
+    ],
+    j: 1,
+  },
+  {
+    t: "Sistem pemerintahan Indonesia menurut UUD 1945 adalah …",
+    p: ["Parlementer", "Monarki", "Federal", "Presidensial"],
+    j: 3,
+  },
+  {
+    t: "Hak warga negara untuk memperoleh pendidikan diatur dalam Pasal …",
+    p: ["27 ayat (1)", "28A", "31 ayat (1)", "33 ayat (3)"],
+    j: 2,
+  },
+  {
+    t: "Lembaga negara yang berwenang mengubah UUD adalah …",
+    p: ["DPR", "Presiden", "Mahkamah Konstitusi", "MPR"],
+    j: 3,
+  },
+  {
+    t: "Tujuan negara Indonesia tercantum dalam …",
+    p: [
+      "Pembukaan UUD 1945 alinea ke-4",
+      "Penjelasan UUD 1945",
+      "Batang tubuh UUD 1945",
+      "Ketetapan Presiden",
+    ],
+    j: 0,
+  },
+  {
+    t: "Arti dari Bhinneka Tunggal Ika adalah …",
+    p: [
+      "Satu bangsa satu bahasa",
+      "Berbeda-beda tetapi tetap satu",
+      "Bersatu tanpa perbedaan",
+      "Sama rata sama rasa",
+    ],
+    j: 1,
+  },
+  {
+    t: "Semboyan Bhinneka Tunggal Ika berasal dari kitab …",
+    p: ["Negarakertagama", "Sutasoma", "Pararaton", "Arjunawiwaha"],
+    j: 1,
+  },
+  {
+    t: "Sikap yang mencerminkan Bhinneka Tunggal Ika di sekolah adalah …",
+    p: [
+      "Berteman dengan yang satu daerah",
+      "Menghindari perbedaan",
+      "Menghargai perbedaan suku dan agama",
+      "Menyamakan semua kebiasaan",
+    ],
+    j: 2,
+  },
+  {
+    t: "Bhinneka Tunggal Ika berfungsi sebagai perekat …",
+    p: [
+      "Budaya daerah",
+      "Kekuasaan negara",
+      "Kepentingan individu",
+      "Persatuan bangsa",
+    ],
+    j: 3,
+  },
+  {
+    t: "Bentuk negara Indonesia adalah …",
+    p: ["Serikat", "Federasi", "Kesatuan", "Konfederasi"],
+    j: 2,
+  },
+  {
+    t: "Proklamasi Kemerdekaan Indonesia dilaksanakan pada …",
+    p: [
+      "16 Agustus 1945",
+      "17 Agustus 1945",
+      "18 Agustus 1945",
+      "19 Agustus 1945",
+    ],
+    j: 1,
+  },
+  {
+    t: "Tokoh yang membacakan teks Proklamasi adalah …",
+    p: ["Mohammad Hatta", "Sutan Syahrir", "Ahmad Soebardjo", "Soekarno"],
+    j: 3,
+  },
+  {
+    t: "Tokoh yang mengetik naskah Proklamasi adalah …",
+    p: ["Sayuti Melik", "Sukarni", "Latif Hendraningrat", "Ahmad Soebardjo"],
+    j: 0,
+  },
+  {
+    t: "Peristiwa Rengasdengklok bertujuan untuk …",
+    p: [
+      "Menyusun UUD",
+      "Mendesak proklamasi segera",
+      "Membentuk PPKI",
+      "Menyusun kabinet",
+    ],
+    j: 1,
+  },
+  {
+    t: "Lambang negara Indonesia adalah …",
+    p: [
+      "Burung Elang",
+      "Burung Rajawali",
+      "Garuda Pancasila",
+      "Burung Cendrawasih",
+    ],
+    j: 2,
+  },
+  {
+    t: "Jumlah bulu pada sayap Garuda Pancasila melambangkan angka …",
+    p: ["17", "8", "19", "45"],
+    j: 0,
+  },
+  {
+    t: "Warna merah pada bendera Merah Putih melambangkan …",
+    p: ["Kesucian", "Keberanian", "Kesetiaan", "Kemakmuran"],
+    j: 1,
+  },
+  {
+    t: "Pita yang dicengkeram Garuda bertuliskan …",
+    p: ["Indonesia Raya", "Merdeka", "Bhinneka Tunggal Ika", "Pancasila"],
+    j: 2,
+  },
+  {
+    t: "Paskibraka pertama kali dibentuk pada tahun …",
+    p: ["1950", "1945", "1965", "1973"],
+    j: 0,
+  },
+  {
+    t: "Penggagas Paskibraka adalah …",
+    p: ["Soekarno", "Jenderal Sudirman", "Husein Mutahar", "Ahmad Yani"],
+    j: 2,
+  },
+  {
+    t: "Jumlah anggota Paskibraka tingkat nasional adalah …",
+    p: ["45 orang", "68 orang", "76 orang", "34 orang"],
+    j: 2,
+  },
+  {
+    t: "Formasi 17-8-45 melambangkan …",
+    p: [
+      "Struktur pasukan",
+      "Tingkatan Paskibraka",
+      "Jumlah provinsi",
+      "Tanggal proklamasi",
+    ],
+    j: 3,
+  },
+  {
+    t: "Nilai utama yang harus dimiliki anggota Paskibraka adalah …",
+    p: [
+      "Popularitas",
+      "Disiplin dan tanggung jawab",
+      "Keberanian fisik",
+      "Kekuasaan",
+    ],
+    j: 1,
+  },
+  {
+    t: "Jika anggota Paskibraka tidak menghormati perbedaan agama, sila yang dilanggar adalah …",
+    p: [
+      "Persatuan Indonesia",
+      "Kemanusiaan yang adil dan beradab",
+      "Ketuhanan Yang Maha Esa",
+      "Keadilan sosial",
+    ],
+    j: 2,
+  },
+  {
+    t: "Menjaga persatuan bangsa di era digital dapat dilakukan dengan …",
+    p: [
+      "Menggunakan media sosial secara bijak",
+      "Menolak perkembangan teknologi",
+      "Menyebarkan informasi tanpa verifikasi",
       "Menghindari perbedaan pendapat",
-      "Mencapai keputusan terbaik yang dapat diterima bersama",
-      "Menjamin kemenangan suara terbanyak",
-      "Mempercepat pengambilan keputusan",
+    ],
+    j: 0,
+  },
+  {
+    t: "Sikap rela berkorban demi bangsa mencerminkan nilai …",
+    p: ["Individualisme", "Nasionalisme", "Materialisme", "Egoisme"],
+    j: 1,
+  },
+  {
+    t: "Upacara bendera bagi Paskibraka bertujuan untuk …",
+    p: [
+      "Ajang hiburan",
+      "Menanamkan nilai kebangsaan",
+      "Formalitas",
+      "Kompetisi antar sekolah",
     ],
     j: 1,
   },
   {
-    t: "Keadilan sosial menurut Pancasila menolak konsep?",
+    t: "Ancaman terbesar terhadap NKRI saat ini adalah …",
     p: [
-      "Persamaan hak",
-      "Pemerataan kesempatan",
-      "Kesewenang-wenangan ekonomi",
-      "Keseimbangan hak dan kewajiban",
+      "Perbedaan budaya",
+      "Banyaknya bahasa daerah",
+      "Keanekaragaman suku",
+      "Lunturnya rasa nasionalisme",
+    ],
+    j: 3,
+  },
+  {
+    t: "Sebagai pelajar Jawa Barat, wujud cinta NKRI dapat ditunjukkan dengan …",
+    p: [
+      "Mengutamakan budaya asing",
+      "Menghindari budaya lokal",
+      "Melestarikan budaya daerah",
+      "Menolak keberagaman",
     ],
     j: 2,
   },
   {
-    t: "Pancasila disebut ideologi terbuka karena?",
+    t: "Paskibraka disebut duta Pancasila karena …",
     p: [
-      "Dapat diganti sesuai kepentingan politik",
-      "Nilai dasarnya bersifat tetap, penerapannya dinamis",
-      "Mengikuti seluruh ideologi dunia",
-      "Bersifat fleksibel tanpa batasan nilai",
+      "Berasal dari sekolah unggulan",
+      "Menjadi simbol persatuan bangsa",
+      "Memiliki seragam khusus",
+      "Dipilih secara acak",
     ],
     j: 1,
   },
   {
-    t: "Perilaku yang paling mencerminkan sila persatuan di lingkungan sekolah adalah?",
+    t: "Disiplin dalam Paskibraka berdampak pada …",
     p: [
-      "Mengikuti kegiatan kelompok sendiri",
-      "Berpartisipasi aktif dalam kegiatan bersama tanpa membedakan latar belakang",
-      "Menghindari konflik dengan tidak terlibat kegiatan apa pun",
-      "Menjaga hubungan baik dengan kelompok tertentu",
-    ],
-    j: 1,
-  },
-  {
-    t: "Nilai utama yang membedakan Paskibraka dari kegiatan seremonial lainnya adalah?",
-    p: [
-      "Kerapian dan ketepatan baris-berbaris",
-      "Internalisasi nilai Pancasila dan kepemimpinan",
-      "Tingkat kesulitan latihan fisik",
-      "Eksklusivitas keanggotaan",
-    ],
-    j: 1,
-  },
-  {
-    t: "Tujuan utama pembentukan Paskibraka menurut pembinaan BPIP adalah?",
-    p: [
-      "Menyiapkan petugas upacara kenegaraan",
-      "Membentuk kader pemimpin berkarakter Pancasila",
-      "Melatih disiplin generasi muda",
-      "Meningkatkan prestasi non-akademik",
-    ],
-    j: 1,
-  },
-  {
-    t: "Penggagas awal Pasukan Pengibar Bendera Pusaka adalah?",
-    p: [
-      "Soekarno sebagai Presiden RI",
-      "Mohammad Hatta sebagai Wakil Presiden",
-      "Husein Mutahar sebagai tokoh kepanduan",
-      "Sudirman sebagai Panglima TNI",
+      "Kebebasan individu",
+      "Kesuksesan pribadi",
+      "Keberhasilan tugas dan kekompakan",
+      "Popularitas",
     ],
     j: 2,
   },
   {
-    t: "Makna angka 17–8–45 dalam formasi Paskibraka berkaitan langsung dengan?",
+    t: "Makna nasionalisme bagi generasi muda adalah …",
     p: [
-      "Hari lahir Pancasila",
-      "Momentum Proklamasi Kemerdekaan Indonesia",
-      "Tanggal pembentukan Paskibraka",
-      "Hari bersejarah kebangkitan nasional",
+      "Cinta tanah air dan berkontribusi positif",
+      "Menolak perubahan",
+      "Mengagungkan masa lalu",
+      "Menghindari budaya luar",
+    ],
+    j: 0,
+  },
+  {
+    t: "Menghargai perbedaan pendapat saat musyawarah menunjukkan nilai …",
+    p: [
+      "Demokrasi Pancasila",
+      "Otoritarianisme",
+      "Liberalisme",
+      "Individualisme",
+    ],
+    j: 0,
+  },
+  {
+    t: "Sikap yang tidak sesuai nilai Paskibraka adalah …",
+    p: ["Disiplin", "Tanggung jawab", "Egois", "Nasionalis"],
+    j: 2,
+  },
+  {
+    t: "Menjadi Paskibraka berarti siap …",
+    p: [
+      "Menjadi terkenal",
+      "Mengutamakan kepentingan pribadi",
+      "Mendapatkan keistimewaan",
+      "Menjadi teladan bagi lingkungan",
+    ],
+    j: 3,
+  },
+  {
+    t: "Pancasila disebut sebagai ideologi terbuka karena …",
+    p: [
+      "Dapat diubah sesuai kehendak penguasa",
+      "Bersifat fleksibel tanpa nilai dasar",
+      "Mengikuti ideologi bangsa lain",
+      "Mampu menyesuaikan perkembangan zaman tanpa meninggalkan nilai dasar",
+    ],
+    j: 3,
+  },
+  {
+    t: "Pelaksanaan musyawarah untuk mufakat merupakan pengamalan sila …",
+    p: [
+      "Ketuhanan Yang Maha Esa",
+      "Kemanusiaan yang adil dan beradab",
+      "Kerakyatan yang dipimpin oleh hikmat kebijaksanaan dalam permusyawaratan/perwakilan",
+      "Keadilan sosial bagi seluruh rakyat Indonesia",
+    ],
+    j: 2,
+  },
+  {
+    t: "Hak dan kewajiban warga negara harus dilaksanakan secara seimbang agar …",
+    p: [
+      "Negara menjadi kuat secara ekonomi",
+      "Kehidupan bermasyarakat berjalan tertib dan adil",
+      "Tidak terjadi kesenjangan sosial",
+      "Pemerintah mudah mengatur rakyat",
     ],
     j: 1,
   },
   {
-    t: "Sikap disiplin seorang Paskibraka paling tepat diwujudkan melalui?",
+    t: "Makna warna putih pada bendera Merah Putih adalah …",
+    p: ["Keberanian", "Kesucian", "Kesetiaan", "Keadilan"],
+    j: 1,
+  },
+  {
+    t: "Peran pelajar sebagai generasi penerus bangsa adalah …",
     p: [
-      "Ketaatan pada instruksi selama latihan saja",
-      "Konsistensi sikap dan perilaku dalam kehidupan sehari-hari",
-      "Kepatuhan saat diawasi pelatih",
-      "Kedisiplinan hanya dalam kegiatan upacara",
+      "Belajar sungguh-sungguh dan berperilaku sesuai nilai Pancasila",
+      "Menuntut hak tanpa kewajiban",
+      "Mengkritik pemerintah tanpa solusi",
+      "Menjaga jarak dari urusan kebangsaan",
+    ],
+    j: 0,
+  },
+  {
+    t: "Keberagaman budaya di Indonesia apabila tidak disikapi dengan bijak dapat menimbulkan …",
+    p: [
+      "Konflik sosial",
+      "Kemajuan teknologi",
+      "Persatuan bangsa",
+      "Integrasi nasional",
+    ],
+    j: 0,
+  },
+  {
+    t: "Sikap anggota Paskibraka yang mencerminkan nasionalisme adalah …",
+    p: [
+      "Mengutamakan kepentingan pribadi",
+      "Menjalankan tugas dengan disiplin dan penuh tanggung jawab",
+      "Menonjolkan diri di hadapan publik",
+      "Menghindari tugas berat",
     ],
     j: 1,
   },
   {
-    t: "Proklamasi Kemerdekaan Indonesia memiliki makna hukum internasional yaitu?",
+    t: "Tujuan utama dibentuknya Paskibraka adalah …",
     p: [
-      "Berakhirnya penjajahan Belanda",
-      "Pernyataan lahirnya negara yang berdaulat",
-      "Dimulainya pemerintahan baru",
-      "Pengakuan otomatis dari dunia internasional",
+      "Melatih kemampuan baris-berbaris",
+      "Menyiapkan pasukan upacara sekolah",
+      "Menumbuhkan jiwa kepemimpinan dan cinta tanah air",
+      "Mencari siswa berprestasi akademik",
     ],
-    j: 1,
+    j: 2,
   },
   {
-    t: "Peristiwa Rengasdengklok bertujuan untuk?",
+    t: "Menyebarkan berita bohong (hoaks) di media sosial bertentangan dengan nilai …",
     p: [
-      "Mengamankan tokoh proklamator dari Jepang",
-      "Mendesak pelaksanaan proklamasi tanpa campur tangan Jepang",
-      "Menunda proklamasi demi stabilitas",
-      "Menghindari konflik internal bangsa",
+      "Ketuhanan dan kemanusiaan",
+      "Nasionalisme dan persatuan bangsa",
+      "Keadilan sosial",
+      "Semua jawaban benar",
     ],
-    j: 1,
+    j: 3,
   },
   {
-    t: "Nilai utama yang dapat diteladani dari Sumpah Pemuda adalah?",
+    t: "Menjadi anggota Paskibraka berarti siap menempatkan kepentingan …",
     p: [
-      "Kesamaan budaya",
-      "Persatuan dalam keberagaman",
-      "Dominasi satu golongan",
-      "Keseragaman identitas",
+      "Keluarga di atas segalanya",
+      "Sekolah di atas bangsa",
+      "Bangsa dan negara di atas kepentingan pribadi",
+      "Kelompok di atas persatuan",
     ],
-    j: 1,
-  },
-  {
-    t: "Sebagai calon Paskibraka, memahami sejarah bangsa penting karena?",
-    p: [
-      "Menjadi syarat kelulusan seleksi",
-      "Membangun kesadaran identitas dan tanggung jawab kebangsaan",
-      "Menambah pengetahuan akademik",
-      "Meningkatkan rasa bangga simbolik",
-    ],
-    j: 1,
-  },
-  {
-    t: "Hari Pahlawan diperingati untuk mengenang?",
-    p: [
-      "Peristiwa Proklamasi",
-      "Perlawanan rakyat Surabaya terhadap penjajah",
-      "Pembentukan TNI",
-      "Sumpah Pemuda",
-    ],
-    j: 1,
-  },
-  {
-    t: "Makna kemerdekaan bagi bangsa Indonesia menurut Pancasila adalah?",
-    p: [
-      "Kebebasan individu tanpa batas",
-      "Kedaulatan untuk mengatur kehidupan berbangsa secara bertanggung jawab",
-      "Terlepas dari pengaruh global",
-      "Kemenangan politik atas bangsa lain",
-    ],
-    j: 1,
-  },
-  {
-    t: "Sikap paling tepat calon Paskibraka terhadap perbedaan pendapat adalah?",
-    p: [
-      "Menghindari perbedaan agar tetap rukun",
-      "Menghargai pendapat lain dan mencari titik temu melalui musyawarah",
-      "Mengalah demi menjaga hubungan",
-      "Mempertahankan pendapat pribadi",
-    ],
-    j: 1,
+    j: 2,
   },
 ];
 
 function mulaiUjian() {
-  if (!nama.value || !sekolah.value || !daerah.value)
-    return alert("Lengkapi data!");
+  const prov = document.getElementById("provinsi").value;
+
+  if (!nama.value || !sekolah.value || !prov) return alert("Lengkapi data!");
+
+  let provFinal = "";
+  let kabFinal = "";
+
+  if (prov === "Jawa Barat") {
+    const jabar = document.getElementById("daerahJabar").value;
+    if (!jabar) return alert("Pilih Kabupaten/Kota Jawa Barat!");
+
+    provFinal = "Jawa Barat";
+    kabFinal = jabar;
+  } else if (prov === "Luar") {
+    const provManual = document.getElementById("provManual").value;
+    const kotaManual = document.getElementById("kotaManual").value;
+
+    if (!provManual || !kotaManual)
+      return alert("Isi Provinsi dan Kabupaten/Kota!");
+
+    provFinal = provManual;
+    kabFinal = kotaManual;
+  }
 
   localStorage.setItem("nama", nama.value);
+  localStorage.setItem("gender", gender.value);
   localStorage.setItem("sekolah", sekolah.value);
-  localStorage.setItem("daerah", daerah.value);
+  localStorage.setItem("tinggibadan", tinggibadan.value);
+  localStorage.setItem("beratbadan", beratbadan.value);
+
+  // 🔥 SIMPAN TERPISAH
+  localStorage.setItem("provinsi", provFinal);
+  localStorage.setItem("kabkota", kabFinal);
 
   document.querySelector(".info").classList.add("hidden");
   document.querySelector(".timer").classList.remove("hidden");
@@ -325,12 +573,18 @@ function kirim() {
   const nilai = Math.round((benar / soal.length) * 100);
 
   localStorage.setItem("nilai", nilai);
+  localStorage.setItem("jawabanUser", JSON.stringify(jawaban));
+  localStorage.setItem("bankSoal", JSON.stringify(soal));
 
   const fd = new FormData();
   fd.append("nama", localStorage.getItem("nama"));
+  fd.append("gender", localStorage.getItem("gender"));
   fd.append("sekolah", localStorage.getItem("sekolah"));
-  fd.append("daerah", localStorage.getItem("daerah"));
+  fd.append("provinsi", localStorage.getItem("provinsi")); // 🔥 baru
+  fd.append("kabkota", localStorage.getItem("kabkota")); // 🔥 baru
   fd.append("nilai", nilai);
+  fd.append("tinggibadan", localStorage.getItem("tinggibadan"));
+  fd.append("beratbadan", localStorage.getItem("beratbadan"));
 
   fetch(API_URL, { method: "POST", body: fd }).finally(
     () => (location.href = "hasil.html"),
@@ -356,4 +610,21 @@ function buatNavigasi() {
     };
     navSoal.appendChild(b);
   });
+}
+
+function cekProvinsi() {
+  const prov = document.getElementById("provinsi").value;
+  const jabar = document.getElementById("daerahJabar");
+  const manual = document.getElementById("manualDaerah");
+
+  if (prov === "Jawa Barat") {
+    jabar.classList.remove("hidden");
+    manual.classList.add("hidden");
+  } else if (prov === "Luar") {
+    jabar.classList.add("hidden");
+    manual.classList.remove("hidden");
+  } else {
+    jabar.classList.add("hidden");
+    manual.classList.add("hidden");
+  }
 }
